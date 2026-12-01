@@ -1,0 +1,306 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Congreso 2NEXT UTXJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8ebff;--paper:#fff;--soft:#f1f3ff;--ink:#14163a;--mut:#555b8c;--bd:#14163a;--sh:#14163a;--blue:#2a3bff;--on:#14163a;
+--c23:#ff5aa5;--c25:#ffc933;--c26:#1fd8a4;--c27:#ff7b3a;--c24:#b9a8ff;--yel:#ffc933;
+--fd:"Bricolage Grotesque","Arial Black",Arial,sans-serif;--fb:"Instrument Sans","Segoe UI",Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f2e;--paper:#181b47;--soft:#10133a;--ink:#eef0ff;--mut:#a5aadb;--bd:#3d43a0;--sh:#04051a;--blue:#4a5bff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f2e;--paper:#181b47;--soft:#10133a;--ink:#eef0ff;--mut:#a5aadb;--bd:#3d43a0;--sh:#04051a;--blue:#4a5bff;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb)}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:940px;margin:auto;padding:22px 20px 70px}
+.hero{position:relative;overflow:hidden;background:var(--blue);background-image:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.6px);background-size:22px 22px;color:#fff;border:2px solid var(--bd);border-radius:28px;padding:38px 36px 34px;box-shadow:8px 8px 0 var(--sh)}
+.hero h1{margin:0;line-height:.86;font-family:var(--fd)}
+.l1{display:block;font-size:clamp(24px,5vw,40px);font-weight:500;letter-spacing:-.02em;margin-bottom:8px}
+.row{display:flex;align-items:flex-end;gap:.18em;flex-wrap:wrap}
+.big{display:flex;font-size:clamp(84px,21vw,190px);font-weight:800;letter-spacing:-.05em}
+.big i{font-style:normal;display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*70ms + 120ms)}
+.tag{font-size:clamp(30px,7vw,62px);font-weight:800;color:var(--yel);letter-spacing:-.03em;margin-bottom:.12em;animation:rise .8s cubic-bezier(.2,.9,.3,1.25) 560ms both}
+.stk{position:absolute;top:22px;right:24px;background:var(--yel);color:var(--on);border:2px solid var(--on);border-radius:99px;padding:5px 15px;font:800 20px var(--fd);transform:rotate(7deg);animation:pop .5s cubic-bezier(.2,.9,.3,1.5) 900ms both}
+.sub{max-width:560px;margin:22px 0 0;font-size:16px;color:#eef0ff}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.facts span{padding:6px 14px;border:2px solid var(--on);border-radius:99px;background:#fff;color:var(--on);font-size:13px;font-weight:700}
+.net{position:absolute;top:0;right:0;bottom:0;width:60%;pointer-events:none;opacity:.6}
+.net svg{width:100%;height:100%}
+.net line{stroke:#fff;stroke-opacity:.4;stroke-width:1.5}
+.net line.pu{stroke:var(--yel);stroke-opacity:1;stroke-width:3;stroke-linecap:round;stroke-dasharray:14 220;animation:flow 3.2s linear infinite}
+.net circle{fill:var(--blue);stroke:#fff;stroke-width:2}
+.net circle.o{fill:var(--yel);stroke:none}
+.hero h1,.sub,.facts{position:relative;z-index:1}
+@keyframes flow{from{stroke-dashoffset:14}to{stroke-dashoffset:-220}}
+@keyframes rise{from{opacity:0;transform:translateY(55%) rotate(7deg)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-20deg)}to{opacity:1;transform:rotate(7deg)}}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0;margin-top:14px;background:var(--bg)}
+.bar a,.bar button{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--bd);background:var(--paper);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);transition:background .18s,color .18s,transform .18s}
+.bar a:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid var(--bd)}
+.bar a:hover,.bar button:hover{transform:translateY(-2px)}
+.bar a.on,.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sp{flex:1}
+.dh{display:flex;align-items:center;gap:14px;margin:42px 0 20px}
+.dh b{display:grid;place-items:center;min-width:68px;height:68px;padding:0 10px;background:var(--c);color:var(--on);border:2px solid var(--bd);border-radius:18px;font:800 36px var(--fd);letter-spacing:-.04em;box-shadow:4px 4px 0 var(--sh);transform:rotate(-4deg)}
+.dh span{font:800 26px/1.1 var(--fd);letter-spacing:-.03em}
+.dh small{display:block;font:600 13px var(--fb);color:var(--mut);letter-spacing:0;margin-top:3px}
+.tl{position:relative}
+.tl:before,.tl:after{content:"";position:absolute;left:111px;top:8px;width:4px;border-radius:4px}
+.tl:before{bottom:8px;background:var(--bd);opacity:.25}
+.tl:after{height:calc((100% - 16px)*var(--p,0));background:var(--c)}
+.ev{display:grid;grid-template-columns:92px 30px minmax(0,1fr);gap:0 6px;margin-bottom:20px;position:relative}
+.ev.hide{display:none}
+.tm{text-align:right;padding:14px 10px 0 0}
+.tm b{display:block;font:800 19px var(--fd);letter-spacing:-.02em}
+.tm span{font-size:12px;color:var(--mut)}
+.dot{width:18px;height:18px;margin:17px 0 0 6px;border-radius:50%;background:var(--bg);border:3px solid var(--bd);position:relative;z-index:1;transition:background .3s,transform .3s}
+.ev.on .dot{background:var(--c);transform:scale(1.2)}
+.card{background:var(--paper);border:2px solid var(--bd);border-radius:6px 20px 20px 20px;padding:16px 20px 12px;box-shadow:5px 5px 0 var(--sh);transition:box-shadow .25s}
+.ev.open .card{box-shadow:5px 5px 0 var(--c),5px 5px 0 2px var(--bd)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 11px;background:var(--c);color:var(--on);border:2px solid var(--on)}
+.card h3{margin:10px 0 6px;font:800 19px/1.22 var(--fd);letter-spacing:-.02em}
+.who{margin:0;font-size:13px;font-weight:600}
+.pl{margin:1px 0 0;font-size:13px;color:var(--mut)}
+.nt{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 0;border:0;background:none;font-size:13px;font-weight:700;color:var(--ink)}
+.nt svg{width:16px;height:16px;transition:transform .3s}
+.ev.open .nt svg{transform:rotate(180deg)}
+.pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.ev.open .pn{grid-template-rows:1fr}
+.in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .32s;padding:0 4px;margin:0 -4px}
+.ev.open .in{visibility:visible;transition-delay:0s}
+.r{margin:4px 0 12px}
+.r label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;padding-left:9px;border-left:4px solid var(--c)}
+.r textarea{width:100%;border:2px solid transparent;background:var(--soft);border-radius:10px;padding:8px 11px;resize:vertical;overflow:hidden;line-height:1.5;font-size:14px;transition:border-color .18s}
+.r textarea:hover,.r textarea:focus{border-color:var(--bd)}
+.off{padding:18px 20px;border:2px dashed var(--bd);border-radius:6px 20px 20px 20px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(127,127,170,.14) 10px 20px);color:var(--mut)}
+.off p{margin:10px 0 0;font-size:14px}
+.off .pill{color:var(--on)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 15px;font-size:13px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:640px){
+.wrap{padding:14px 13px 50px}.hero{padding:28px 22px;border-radius:22px;box-shadow:6px 6px 0 var(--sh)}.stk{top:14px;right:14px;font-size:16px}
+.bar{gap:6px}.bar a,.bar button{padding:5px 10px;font-size:12px}.net{width:100%;opacity:.3}
+.tl:before,.tl:after{left:13px}.ev{grid-template-columns:30px minmax(0,1fr);gap:0 8px;margin-bottom:18px}
+.dot{grid-row:1;grid-column:1;margin:4px 0 0 6px}
+.tm{grid-column:2;grid-row:1;text-align:left;padding:0 0 7px;display:flex;gap:8px;align-items:baseline}
+.card{grid-column:2;padding:14px 15px 10px}.card h3{font-size:17px}.dh b{min-width:58px;height:58px;font-size:30px}.dh span{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.bar,.net{display:none}body{background:#fff;color:#000}.hero{background:#fff;color:#000;box-shadow:none;border-color:#999}.sub{color:#333}.big i,.tag{color:#000}.nt{display:none}.pn{grid-template-rows:1fr}.in{visibility:visible}.ev{break-inside:avoid}.card{box-shadow:none}}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="net" id="net" aria-hidden="true"></div><span class="stk">2026</span><h1 aria-label="Congreso 2NEXT UTXJ"><span class="l1">Congreso</span><span class="row" aria-hidden="true"><span class="big"><i style="--i:0">2</i><i style="--i:1">N</i><i style="--i:2">E</i><i style="--i:3">X</i><i style="--i:4">T</i></span><span class="tag">UTXJ</span></span></h1><p class="sub">Esto es lo que viví y aprendí en el 2.º Congreso Internacional NEXT UTXJ, actividad por actividad.</p><div class="facts" id="facts"></div></header>
+<nav class="bar" id="bar"></nav>
+<main id="main"></main></div><div class="toast" id="toast"></div>
+<script>
+'use strict';
+const A=[
+["m01",23,"09:00","10:00","M","De las Palabras a la Inteligencia Artificial: PLN en Español","Dr. Víctor Giovanni Morales Trujillo","Conferencia virtual"],
+["m02",23,"10:00","11:00","M","Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa","Dra. Yenny Villuendas-Rey","Conferencia virtual"],
+["m03",23,"11:00","12:00","M","No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás","Mtra. Erika Vilches González","Conferencia virtual"],
+["m04",23,"13:00","14:00","M","Hackeando Mentes: La ingeniería Social y su impacto en México","MGTI Ricardo Luis Ignacio Sánchez","Conferencia virtual"],
+["m05",23,"14:00","15:00","M","Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable","Dr. Héctor Manuel Pérez Urbina","Conferencia virtual"],
+["m06",23,"15:00","16:00","M","IA en entornos de desarrollo reales","I.S.C. Irving Jahir Ramírez Flores","Conferencia virtual"],
+["m07",23,"16:00","17:00","M","Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration","Mtro. Alexander Agudelo Cardenas","Conferencia virtual"],
+["m08",23,"17:00","18:00","M","Análisis de datos para la toma de decisiones estratégicas","Dra. Lesly Katherin Herrera Riveros","Conferencia virtual"],
+["w01",25,"09:00","09:50","M","Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales","Dr. Juan Carlos González Islas","Centro Cultural Xicotepec"],
+["w02",25,"09:50","10:40","M","Estado Actual de la Inteligencia Artificial","Dr. Felix Agustín Castro Espinoza","Centro Cultural Xicotepec"],
+["w03",25,"10:40","11:30","M","Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial","Ing. Sergio Cruz Molina","Centro Cultural Xicotepec"],
+["w04",25,"12:00","12:50","M","Machine Learning: aplicaciones en la salud","Dra. Abril Valeria Uriarte Arcia","Centro Cultural Xicotepec"],
+["w05",25,"12:50","13:40","M","La transición hacia el diagnóstico Médico Aumentado por IA","Dr. Antonio Alarcón Paredes","Centro Cultural Xicotepec"],
+["w06",25,"13:40","14:30","M","Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva","Dr. Elías Jesús Ventura Molina","Centro Cultural Xicotepec"],
+["j02",26,"08:00","10:00","T","Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python I","M.C.I.C. Alan Carlos Curiel Consuelos; M.C.C. Antonello Garibaldi Rodríguez; D.C.C. Emmanuel Alejandro Ruiz Fonseca","Laboratorio de cómputo 1 - TI"],
+["j05",26,"11:00","13:00","T","Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python II","M.C.I.C. Alan Carlos Curiel Consuelos; M.C.C. Antonello Garibaldi Rodríguez; D.C.C. Emmanuel Alejandro Ruiz Fonseca","Laboratorio de cómputo 1 - TI"],
+["v03",27,"09:00","","M","EL FRENÓN","Duilio Jared Carrillo González","Cancha techada de la UTXJ"],
+["v04",27,"10:30","","M","IA, ¿tú sabes?","L.S.C.A. Raúl Eduardo Gonzalez Argote","Cancha techada de la UTXJ"],
+["v05",27,"11:10","","M","Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA","Ing. Fernando Alberto Aguilar Cano","Cancha techada de la UTXJ"],
+["v06",27,"12:45","13:30","M","¿De qué escuela vienes?","I.T.I.C. Rodolfo J. Cuevas Cabrera","Cancha techada de la UTXJ"],
+["v07",27,"13:30","14:15","M","Del Código al Dato: Construyendo la Tecnología del Futuro","Ing. Uriel Arturo Leal Romero","Cancha techada de la UTXJ"],
+["v08",27,"14:15","15:00","M","Más Allá del Producto: Personas, Procesos e Innovación","I.T.I.C. Edith Calva Pacheco","Cancha techada de la UTXJ"],
+["v09",27,"15:00","15:45","M","Ecosistemas Digitales","M.B.A. Perla Salcedo Sánchez","Cancha techada de la UTXJ"]];
+const DEF={
+m01:["Me quedé pensando en que el español no es «inglés traducido»: tiene sus mañas, sus acentos y sus dobles sentidos, y los modelos tienen que aprender todo eso.","Cómo una computadora convierte palabras en números, los modelos de lenguaje y por qué el español les cuesta más.","Probar una clasificación sencilla de textos en español y anotar en qué se equivoca."],
+m02:["Un modelo puede funcionar muy bien y aun así dejar a alguien fuera. Hay que pensar en la gente desde los datos, no cuando ya está todo hecho.","Sesgos, transparencia y que todos estén representados en los datos.","Antes de entregar un proyecto con IA, revisar a quién podría dejar fuera y anotarlo en la documentación."],
+m03:["El futuro no se acabó, cambió de reglas. Lo que cuenta es saber pedirle bien a la IA, revisar lo que responde y decidir con cabeza propia.","Usar LLMs y agentes como ayuda, verificar siempre y qué habilidades siguen valiendo.","Cada semana probar una herramienta de IA en algo real de mis proyectos y apuntar qué sirvió."],
+m04:["Al final, quien cae suele ser la persona, no el sistema. Un mensaje bien armado engaña más fácil que romper una contraseña.","Phishing, engaños por llamada, casos en México y cómo detectarlos.","Activar la verificación en dos pasos en mis cuentas y hacer con mi equipo una lista corta de señales de phishing."],
+m05:["Crear tecnología también es decidir qué no hacer. Y la IA responsable puede ser un camino para emprender, no solo una regla.","La experiencia en una gran empresa tecnológica, emprender en IA responsable y consejos para quien apenas empieza.","Escribir tres preguntas sobre carrera y emprendimiento y buscar a alguien del medio para platicarlas."],
+m06:["En proyectos de verdad la IA ayuda a ir más rápido, pero el código sigue siendo mi responsabilidad: hay que leerlo, probarlo y entenderlo.","Asistentes de código en el trabajo en equipo, pruebas, revisión y sus límites.","Usar un asistente de IA en una práctica, pero probar cada pedazo antes de meterlo a mi código."],
+m07:["Lo bonito de la idea es que a un robot se le pueda hablar normal y que aprenda viendo cómo lo hacemos, sin programar cada movimiento.","Mezclar lenguaje natural y aprendizaje por demostración para que un robot móvil se mueva solo.","Investigar cómo se conecta un modelo de lenguaje con un robot en un simulador sencillo y resumirlo."],
+m08:["Tener datos no sirve de nada si no hay una pregunta clara. Analizar es limpiar, entender y contarlo para que alguien pueda decidir.","Pasar del dato a la decisión: limpieza, gráficas e indicadores.","Hacer un análisis con datos míos y presentar una conclusión con una gráfica clara."],
+w01:["Es increíble que algo tan cotidiano como caminar se pueda medir con IA y sirva para la salud y la rehabilitación.","Captura de movimiento, modelos que analizan la marcha y entornos virtuales.","Buscar un conjunto de datos público de movimiento humano y ver cómo representan la marcha."],
+w02:["La IA avanza rapidísimo, pero hay que separar lo que de verdad puede hacer de lo que solo suena bien en los titulares.","Panorama de los modelos actuales, aprendizaje profundo, tendencias y límites.","Escribir un resumen de una página con las áreas de IA que quiero seguir y una fuente confiable de cada una."],
+w03:["La IA sirve para defender y también para atacar, así que la seguridad se piensa desde el primer día del proyecto, no al final.","Amenazas con IA, defensa, prevención y cómo cambia el trabajo en seguridad.","Aplicar una lista de seguridad (accesos, contraseñas, respaldos) en mi proyecto integrador."],
+w04:["En salud un error pesa mucho más, así que los modelos tienen que validarse con especialistas y con datos de buena calidad.","Detección y predicción con aprendizaje automático, calidad de los datos médicos y cómo se mide un modelo.","Revisar un ejemplo público de aprendizaje automático en salud y ver cómo midieron su desempeño."],
+w05:["«Aumentado» quiere decir que la IA acompaña al médico, no que lo reemplaza. La decisión final sigue siendo de una persona.","La IA como segunda opinión, interpretar resultados y la confianza del especialista.","Investigar qué reglas de privacidad deben cumplir los sistemas que manejan datos de pacientes."],
+w06:["Con señales sencillas del sueño, una IA puede ayudar a detectar un problema que mucha gente ni sabe que tiene.","Procesar señales del cuerpo y modelos para detectar apnea obstructiva.","Ver cómo se preparan las señales (ruido, ventanas de tiempo) antes de entrenar un modelo."],
+j02:["Un buen prompt es como una buena instrucción: dice el contexto, cómo quieres la respuesta y da un ejemplo. Así el modelo se vuelve una pieza más de la app.","Cómo escribir prompts, llamar a un LLM desde Python y ordenar sus respuestas.","Hacer un script en Python que llame a un LLM y responda en formato fijo, como JSON."],
+j05:["Conectar un LLM a una app es más que mandar texto: hay que pensar en errores, costos y límites.","Integración en aplicaciones, manejo del contexto y validar lo que responde el modelo.","Agregar una función con LLM a uno de mis proyectos, con validación y manejo de errores."],
+v03:["Los resultados grandes salen de hábitos pequeños que se repiten. Más que talento, es constancia y atreverse a empezar.","Perseverancia, disciplina y cómo aguantar la presión.","Armar una rutina de estudio con horarios fijos y cumplirla un mes."],
+v04:["Si usas IA todos los días, conviene saber cómo funciona. Entender lo que hace y lo que no hace mejora lo que haces con ella.","Cómo funciona la IA, para qué la usamos a diario y errores comunes.","Explicarle a un compañero, con mis palabras, cómo funciona un modelo de IA que uso seguido."],
+v05:["Un copiloto sirve para aprender si lo uso para entender, no para copiar y pegar. Eso cambia cómo se enseña y se aprende a programar.","Copilotos en el aula, código y algoritmos, y el futuro de la educación con IA.","Cuando use un copiloto, escribir primero mi solución y luego compararla con la que sugiere."],
+v06:["De qué escuela vienes no decide hasta dónde llegas. Cuenta lo que aprendes, lo que construyes y lo que enseñas.","El valor de la trayectoria y la actitud ante las oportunidades.","Subir a un portafolio dos proyectos míos, cada uno con su descripción."],
+v07:["Saber programar ya no alcanza: las apps generan datos y valen más cuando alguien los entiende.","Cómo se conectan el desarrollo de software y la ciencia de datos.","Tomar una base de datos de mis prácticas y sacar tres indicadores útiles con SQL."],
+v08:["Un producto no se sostiene solo con código: lo hacen bueno las personas que lo usan y cómo trabaja el equipo.","Trabajo en equipo, procesos y pensar primero en el usuario.","Entrevistar a dos posibles usuarios antes de cerrar las funciones de mi proyecto integrador."],
+v09:["Ninguna tecnología está sola: plataformas, servicios, datos y gente se conectan entre sí como un ecosistema.","Cómo se integran plataformas, APIs y servicios.","Dibujar un diagrama de cómo se conecta mi proyecto integrador con servicios externos."]};
+const CON={
+m01:"El procesamiento de lenguaje natural en español necesita modelos y datos propios: no basta con traducir lo hecho para inglés, porque el idioma tiene variantes, acentos y ambigüedades que cambian el significado. Una IA que entienda bien el español debe construirse con datos en español.",
+m02:"Un modelo puede ser preciso en promedio y aun así tratar peor a ciertos grupos. Por eso la equidad y la transparencia se diseñan desde los datos de entrenamiento y se revisan antes de usar el sistema, no después de que ya causó daño.",
+m03:"La IA cambia qué habilidades valen, pero no elimina la necesidad de criterio. Seguirá siendo útil quien sepa plantear bien una tarea, verificar lo que responde el modelo y decidir con responsabilidad; quien solo copia respuestas, no.",
+m04:"Los ataques más eficaces apuntan a las personas, porque es más fácil engañar a alguien que vulnerar un sistema. Por eso la defensa empieza con hábitos: desconfiar de la urgencia, verificar quién escribe y activar la verificación en dos pasos.",
+m05:"Crear tecnología implica decidir también qué no hacer, y la IA responsable puede ser además una oportunidad para emprender. Escuchar la trayectoria de alguien del medio muestra que ese camino se construye paso a paso.",
+m06:"En proyectos reales la IA acelera el trabajo, pero el código sigue siendo responsabilidad de quien lo entrega. Por eso hay que leerlo, probarlo y entenderlo antes de integrarlo, igual que se haría con el código de un compañero.",
+m07:"Combinar instrucciones en lenguaje natural con aprendizaje por demostración permite usar un robot sin programar cada movimiento: se le dice qué hacer y se le muestra cómo. Eso acerca la robótica a personas que no son expertas en programación.",
+m08:"Tener datos no basta: el análisis sirve cuando parte de una pregunta clara, limpia la información y presenta resultados que alguien pueda usar para decidir. El valor está en la decisión que se mejora, no en la cantidad de datos.",
+w01:"Algo tan cotidiano como caminar puede medirse y analizarse con IA, lo que abre aplicaciones en salud y rehabilitación. Con datos de movimiento y entornos virtuales se detectan patrones que a simple vista pasan desapercibidos.",
+w02:"La IA avanza muy rápido, por eso conviene distinguir lo que realmente puede hacer hoy de lo que solo aparece en los titulares. Conocer sus capacidades y sus límites permite usarla con expectativas realistas.",
+w03:"La IA sirve tanto para atacar como para defender, así que la seguridad debe planearse desde el inicio de un proyecto y no añadirse al final. Proteger un sistema también exige mantenerse actualizado.",
+w04:"En salud un error tiene consecuencias graves, así que un modelo de aprendizaje automático solo es confiable si usa datos de buena calidad y se valida con especialistas. Medir bien su desempeño es tan importante como entrenarlo.",
+w05:"«Aumentado» significa que la IA apoya al médico como segunda opinión, no que lo sustituye: la decisión final sigue siendo de una persona. Esa confianza depende de que el sistema sea claro sobre cómo llega a sus resultados.",
+w06:"Con señales del cuerpo durante el sueño, la IA puede ayudar a detectar la apnea obstructiva, un problema que muchas personas no saben que tienen. Detectarla a tiempo permite tratarla antes de que cause complicaciones.",
+j02:"Un buen prompt funciona como una buena instrucción: da contexto, indica el formato esperado y ofrece un ejemplo. Así el modelo deja de ser solo un chat y se vuelve un componente que una aplicación en Python puede usar de forma predecible.",
+j05:"Integrar un LLM en una aplicación va más allá de enviar texto: hay que manejar el contexto, controlar costos y límites, y validar las respuestas porque pueden fallar. Una función con LLM es confiable cuando prevé sus propios errores.",
+v03:"Los grandes resultados suelen venir de hábitos pequeños que se repiten. Más que talento, importan la constancia, la disciplina y atreverse a empezar aun con presión.",
+v04:"Si usamos IA todos los días, conviene entender cómo funciona. Saber qué hace y qué no hace evita errores comunes y mejora lo que logramos con ella.",
+v05:"Un copiloto de código ayuda a aprender cuando se usa para entender y no para copiar y pegar. Esto cambia la educación: importa más comprender el razonamiento detrás del código que escribirlo todo a mano.",
+v06:"La escuela de origen no determina hasta dónde se llega: cuentan lo que se aprende, lo que se construye y la actitud ante las oportunidades. Un portafolio con proyectos propios lo demuestra mejor que el nombre de una institución.",
+v07:"Programar ya no basta, porque las aplicaciones generan datos y estos valen más cuando alguien los entiende. Unir desarrollo de software con ciencia de datos permite crear productos que además mejoran con su uso.",
+v08:"Un producto no se sostiene solo con buen código: lo hacen valioso las personas que lo usan y la forma en que trabaja el equipo. Pensar primero en el usuario y cuidar los procesos evita construir cosas que nadie necesita.",
+v09:"Ninguna tecnología funciona aislada: plataformas, APIs, datos y personas se conectan como un ecosistema. Diseñar un proyecto exige pensar con qué servicios se integra y de cuáles depende."};
+Object.keys(CON).forEach(k=>{if(DEF[k])DEF[k][0]=CON[k]});
+const META={
+m01:"Probar una clasificación sencilla de textos en español y anotar en qué frases se equivoca el modelo.",
+m02:"Antes de entregar un trabajo con IA, revisar a qué personas podría dejar fuera y anotarlo en mi documentación.",
+m03:"Cada semana probar una herramienta de IA en una tarea mía y anotar qué me sirvió y qué tuve que corregir.",
+m04:"Activar la verificación en dos pasos en todas mis cuentas y escribir mi propia lista corta de señales de phishing.",
+m05:"Escribir mis tres metas de carrera y una idea de emprendimiento con IA responsable, con el primer paso para cada una.",
+m06:"Usar un asistente de IA en una práctica, pero probar cada parte del código antes de integrarla.",
+m07:"Investigar cómo se conecta un modelo de lenguaje con un robot en un simulador y resumirlo en una página.",
+m08:"Hacer un análisis con datos propios y presentar una conclusión apoyada en una gráfica clara.",
+w01:"Buscar un conjunto de datos públicos de movimiento humano y revisar cómo representan la marcha.",
+w02:"Escribir un resumen de una página con las áreas de IA que quiero seguir y una fuente confiable de cada una.",
+w03:"Aplicar una lista de seguridad (accesos, contraseñas y respaldos) a mis propias cuentas y archivos.",
+w04:"Revisar un ejemplo público de aprendizaje automático en salud y anotar cómo midieron su desempeño.",
+w05:"Investigar qué reglas de privacidad deben cumplir los sistemas que manejan datos de pacientes y resumirlas.",
+w06:"Estudiar cómo se preparan las señales (ruido y ventanas de tiempo) antes de entrenar un modelo y anotar los pasos.",
+j02:"Hacer un script en Python que llame a un LLM y responda en un formato fijo, como JSON.",
+j05:"Agregar a un proyecto mío una función con LLM, con validación de respuestas y manejo de errores.",
+v03:"Armar una rutina de estudio con horarios fijos y cumplirla durante un mes, registrando mi avance cada día.",
+v04:"Escribir, con mis propias palabras, cómo funciona un modelo de IA que uso seguido.",
+v05:"Cuando use un copiloto, escribir primero mi propia solución y luego compararla con la que sugiere.",
+v06:"Subir a mi portafolio dos proyectos propios, cada uno con su descripción.",
+v07:"Tomar una base de datos de mis prácticas y obtener tres indicadores útiles con SQL.",
+v08:"Antes de cerrar las funciones de un proyecto mío, escribir quién lo usará y qué necesita resolver con él.",
+v09:"Dibujar un diagrama de cómo se conecta uno de mis proyectos con servicios externos."};
+Object.keys(META).forEach(k=>{if(DEF[k])DEF[k][2]=META[k]});
+const HUM={
+m01:["Me di cuenta de que el español es más difícil para una computadora de lo que parece: tiene modismos, acentos y palabras que cambian de sentido según el contexto.","Cómo la computadora convierte las palabras en números y por qué el español le cuesta más que el inglés.","Probar una clasificación sencilla de textos en español y ver en qué se equivoca."],
+m02:["Entendí que una IA puede funcionar bien y aun así ser injusta con algunas personas. Hay que pensar en eso desde los datos con los que se entrena, no después.","Los sesgos en los modelos, por qué importa que expliquen sus resultados y que todas las personas estén representadas.","Antes de entregar un proyecto con IA, preguntarme a quién podría perjudicar y apuntarlo."],
+m03:["Me quedó claro que no se trata de que la IA nos reemplace, sino de saber usarla: pedirle bien las cosas y revisar lo que responde antes de creerle.","Cómo trabajar con modelos de lenguaje y agentes, y qué habilidades siguen siendo importantes.","Usar cada semana una herramienta de IA en algo real y apuntar qué me sirvió."],
+m04:["Casi siempre el engaño funciona porque la persona se confía, no porque el sistema sea débil. Un mensaje bien hecho puede ser más peligroso que un virus.","Phishing, estafas por llamada, casos reales en México y cómo detectarlos.","Activar la verificación en dos pasos en todas mis cuentas."],
+m05:["Me interesó ver el camino de alguien que trabajó en una empresa grande y luego emprendió, y que la IA responsable también puede ser un negocio y no solo una regla.","La experiencia de trabajar en una empresa tecnológica, cómo emprender en IA y consejos para quien apenas empieza.","Escribir hacia dónde quiero llevar mi carrera y cuál sería mi primer paso."],
+m06:["En un proyecto real la IA ayuda a avanzar más rápido, pero el código sigue siendo mío: tengo que entenderlo y probarlo antes de usarlo.","Cómo usar asistentes de IA al programar en equipo, hacer pruebas y qué límites tienen.","Usar un asistente de IA en una práctica y probar cada parte antes de meterla a mi código."],
+m07:["Me pareció interesante la idea de hablarle a un robot con palabras normales y que aprenda viendo cómo se hacen las cosas, sin programar cada movimiento.","Cómo juntar instrucciones en lenguaje natural con aprendizaje por demostración para que un robot móvil se oriente solo.","Buscar cómo se conecta un modelo de lenguaje con un robot en un simulador y hacer un resumen corto."],
+m08:["Tener muchos datos no sirve de mucho si no sé qué quiero responder con ellos. Analizar es limpiar, entender y explicarlo para que alguien pueda decidir.","Cómo pasar de los datos a una decisión: limpieza, gráficas e indicadores.","Hacer un análisis con datos míos y sacar una conclusión con una gráfica clara."],
+w01:["Me sorprendió que algo tan normal como caminar se pueda medir con IA y que eso sirva para la salud y la rehabilitación.","Captura de movimiento, modelos que analizan la forma de caminar y ambientes virtuales.","Buscar datos públicos de movimiento humano y ver cómo representan la marcha."],
+w02:["La IA avanza muy rápido y a veces los titulares exageran. Me sirvió para separar lo que de verdad puede hacer hoy de lo que solo suena bien.","Cómo está la IA actualmente, el aprendizaje profundo, las tendencias y sus límites.","Hacer un resumen de una página con las áreas de IA que quiero seguir y una fuente confiable de cada una."],
+w03:["La IA ayuda a defender, pero también a atacar. Por eso la seguridad se piensa desde el principio de un proyecto y no al final.","Amenazas con IA, formas de defenderse y cómo cambia el trabajo en seguridad.","Revisar mis contraseñas, accesos y respaldos y arreglar lo que esté mal."],
+w04:["En salud un error pesa mucho más que en otras áreas, así que los modelos tienen que probarse bien y entrenarse con datos de buena calidad.","Cómo se usa el aprendizaje automático en salud, la calidad de los datos médicos y cómo se mide un modelo.","Leer un ejemplo público de aprendizaje automático en salud y ver cómo midieron su desempeño."],
+w05:["Entendí que «aumentado» quiere decir que la IA acompaña al médico, no que lo sustituye. La decisión final sigue siendo de una persona.","La IA como segunda opinión en el diagnóstico y cómo interpretar sus resultados.","Investigar qué reglas de privacidad deben cumplir los sistemas que manejan datos de pacientes."],
+w06:["Con señales sencillas del cuerpo mientras dormimos, una IA puede ayudar a detectar un problema que mucha gente ni sabe que tiene.","Cómo se procesan las señales del cuerpo y cómo se usan modelos para detectar la apnea obstructiva.","Ver cómo se preparan las señales antes de entrenar un modelo, por ejemplo cómo se quita el ruido."],
+j02:["Un buen prompt se parece a una buena instrucción: explica el contexto, dice cómo quieres la respuesta y da un ejemplo.","Cómo escribir prompts, llamar a un modelo de lenguaje desde Python y ordenar lo que responde.","Hacer un script en Python que le pregunte algo a un modelo y reciba la respuesta en JSON."],
+j05:["Conectar un modelo de lenguaje a una aplicación es más que mandarle texto: hay que pensar en errores, costos y qué hacer cuando la respuesta sale mal.","Cómo integrar modelos en aplicaciones, manejar el contexto y validar las respuestas.","Agregar a uno de mis proyectos una función con un modelo de lenguaje, con validación y manejo de errores."],
+v03:["Lo que más me quedó es que los resultados grandes salen de hábitos pequeños y constantes. Más que talento, es empezar y no soltarlo.","Perseverancia, disciplina y cómo aguantar la presión.","Armar una rutina de estudio con horarios fijos e intentar cumplirla durante un mes."],
+v04:["Usamos IA todos los días sin saber bien cómo funciona. Entenderlo ayuda a usarla mejor y a no cometer errores comunes.","Cómo funciona la IA, para qué la usamos a diario y qué errores son comunes.","Escribir con mis propias palabras cómo funciona la IA que más uso."],
+v05:["Un copiloto me puede enseñar si lo uso para entender el código y no solo para copiarlo. Eso cambia la manera de aprender a programar.","El uso de copilotos en clase, código y algoritmos, y cómo será la educación con IA.","Cuando use un copiloto, intentar primero mi propia solución y después compararla con la suya."],
+v06:["De qué escuela vengas no decide hasta dónde llegas. Cuenta lo que aprendes, lo que construyes y cómo aprovechas las oportunidades.","El valor de la trayectoria de cada quien y la actitud ante las oportunidades.","Subir a un portafolio dos proyectos míos con una breve descripción de cada uno."],
+v07:["Saber programar ya no es suficiente: las aplicaciones generan datos y esos datos valen más cuando alguien sabe interpretarlos.","Cómo se relacionan el desarrollo de software y la ciencia de datos.","Tomar una base de datos de mis prácticas y sacar tres indicadores con SQL."],
+v08:["Un producto no depende solo del código. También importan las personas que lo usan y cómo se organiza el equipo que lo hace.","Trabajo en equipo, procesos y pensar primero en el usuario.","Antes de definir las funciones de un proyecto mío, escribir para quién es y qué problema resuelve."],
+v09:["Ninguna tecnología trabaja sola: las plataformas, los servicios, los datos y las personas se conectan entre sí, como un ecosistema.","Cómo se integran plataformas, APIs y servicios.","Dibujar un diagrama de cómo se conecta uno de mis proyectos con servicios externos."]};
+Object.keys(HUM).forEach(k=>{DEF[k]=HUM[k]});
+const GM={
+m01:"Voy a hacer mi primer ejercicio con textos en español, aunque sea sencillo, para ver con mis propios ojos dónde falla un modelo.",
+m02:"Me propongo que, cada vez que trabaje con datos, me pregunte a quién podría dejar fuera mi solución.",
+m03:"Dejar de usar la IA solo para sacar respuestas rápidas y empezar a usarla para entender mejor mis materias.",
+m04:"Cuidar mejor mis cuentas, con verificación en dos pasos y contraseñas distintas, sin dejarlo para después.",
+m05:"Aclararme qué tipo de profesional quiero ser y empezar a escribir mis ideas, aunque sean borradores.",
+m06:"Acostumbrarme a no meter en mis prácticas código que no entiendo, aunque me lo haya dado una IA.",
+m07:"Perderle el miedo a los temas que se ven muy avanzados, como la robótica, leyendo un poco cada semana.",
+m08:"Mi meta es que una gráfica mía se entienda sin que yo tenga que explicarla.",
+w01:"Explorar si me interesa aplicar la tecnología en la salud y leer un poco más sobre el tema.",
+w02:"Dejar de guiarme por los titulares y elegir dos o tres fuentes confiables para estar al día en IA.",
+w03:"Voy a dejar de dejar la seguridad para el final: desde que empiece un proyecto, pensar cómo voy a proteger accesos y respaldos.",
+w04:"Aprender a revisar si el resultado de un modelo es confiable y no fijarme solo en el porcentaje de acierto.",
+w05:"Tener presente que detrás de los datos hay personas y cuidar la privacidad en cualquier base de datos que maneje.",
+w06:"Darle más tiempo a preparar y limpiar los datos antes de usarlos, porque ahí se decide buena parte del resultado.",
+j02:"Terminar mi primer script en Python que use un modelo de lenguaje y perderle el miedo a programar con ellos.",
+j05:"Que mis proyectos no funcionen solo cuando todo sale bien: pensar siempre qué pasa si algo falla.",
+v03:"Ser más constante: estudiar un poco cada día en lugar de dejar todo para última hora.",
+v04:"Entender mejor las herramientas que uso a diario, en lugar de usarlas sin saber cómo funcionan.",
+v05:"Usar la IA para aprender y no para copiar: intentar primero por mi cuenta y luego comparar.",
+v06:"Confiar más en lo que puedo lograr y armar un portafolio con mis proyectos.",
+v07:"Reforzar mis bases de datos y mi SQL, porque programar sin saber manejar datos se queda corto.",
+v08:"Antes de ponerme a programar, pensar siempre quién va a usar lo que hago.",
+v09:"Ver mis proyectos como parte de algo más grande, conectado con otros sistemas, y no como piezas aisladas."};
+Object.keys(GM).forEach(k=>{DEF[k][2]=GM[k]});
+const ARG={
+m01:["Me quedó claro que el español no se puede tratar como un «inglés traducido». Tiene modismos, acentos y palabras que cambian de sentido según el contexto, y un modelo entrenado casi solo con inglés tropieza justo en eso. Por eso, para que una IA me entienda bien, necesita aprender con datos en español.","Voy a hacer mi primer ejercicio con textos en español, aunque sea sencillo. Entender por qué falla un modelo se aprende viéndolo fallar, no solo leyendo sobre ello. Voy a anotar los errores que encuentre para saber qué habría que mejorar."],
+m02:["Un modelo puede acertar casi siempre y aun así dejar mal a un grupo de personas, y eso no se nota si solo miro el promedio. Si los datos de entrenamiento no representan a todos, el resultado tampoco lo hará. Por eso revisar la equidad tiene que ser parte del diseño y no un arreglo de último momento.","Me propongo preguntarme, cada vez que trabaje con datos, a quién podría dejar fuera mi solución. Lo quiero hacer desde el inicio porque corregirlo al final cuesta más y puede ser tarde. Voy a apuntar la respuesta en la documentación de cada proyecto."],
+m03:["Entendí que lo valioso ya no es saber más que la IA, sino saber usarla con criterio. Ella responde rápido pero puede equivocarse, así que quien no revisa lo que recibe termina repitiendo sus errores. Mis conocimientos siguen importando porque son los que me permiten juzgar si una respuesta sirve.","Quiero dejar de usar la IA solo para sacar respuestas rápidas y usarla para entender mis materias. Si solo copio, no aprendo y tampoco voy a poder juzgar si lo que me da está bien. Cuando me explique algo, voy a intentar decirlo con mis palabras antes de seguir."],
+m04:["Casi siempre el engaño funciona porque la persona se confía, no porque el sistema sea débil. Un mensaje bien hecho aprovecha la prisa o el miedo para que uno actúe sin pensar, y eso es más fácil que romper una contraseña. Por eso la mejor defensa es detenerme un momento y verificar antes de hacer clic.","Voy a cuidar mejor mis cuentas con verificación en dos pasos y contraseñas distintas. Lo quiero hacer ya porque, si alguien logra engañarme una vez, esa protección evita que se pierda todo por una sola falla. Voy a revisarlas cuenta por cuenta esta semana."],
+m05:["Me interesó que alguien que trabajó en una empresa grande decidiera emprender en IA responsable. Entendí que ser responsable no tiene que estar peleado con el negocio, y que construir tecnología implica decidir también qué no hacer. Eso me hace ver que mi carrera puede tomar caminos distintos al empleo tradicional.","Quiero aclararme qué tipo de profesional quiero ser y empezar a escribirlo, aunque sea en borrador. Si no tengo una idea, voy a terminar aceptando lo que se presente en vez de elegir. Voy a escribir una versión corta de dónde me veo en cinco años y revisarla cada cierto tiempo."],
+m06:["En un proyecto real la IA ahorra tiempo, pero no se hace responsable del resultado: eso sigue siendo mío. Si meto código que no entiendo, el día que falle no sabré arreglarlo. Por eso usarla bien es leer, probar y entender cada parte antes de integrarla.","Quiero acostumbrarme a no meter en mis prácticas código que no entiendo, aunque me lo haya dado una IA. Lo hago porque quien responde ante un error soy yo, no la herramienta. Antes de usar un fragmento, voy a probarlo por separado y explicar qué hace cada línea."],
+m07:["Lo que más me llamó la atención es que a un robot se le pueda hablar con palabras normales y enseñarle mostrándole cómo se hace. Así no hace falta programar cada movimiento, y eso lo vuelve más útil para quienes no son expertos. Me hizo ver que la robótica se está acercando a la vida diaria.","Quiero perderle el miedo a los temas que se ven muy avanzados, como la robótica. Muchas veces lo complicado solo es desconocido, y con un poco de lectura constante se vuelve entendible. Voy a leer algo sobre el tema cada semana, aunque sea poco."],
+m08:["Tener muchos datos no sirve si no sé qué pregunta quiero responder. El análisis vale cuando limpia la información, la entiende y la explica de forma que ayude a decidir. Entonces lo importante no es la cantidad de datos, sino la decisión que mejoran.","Mi meta es que una gráfica mía se entienda sin que yo tenga que explicarla. Esto importa porque un análisis que no se entiende no sirve para decidir nada. Voy a revisar cada gráfica preguntándome qué quiero que se entienda con solo verla."],
+w01:["Me sorprendió que algo tan normal como caminar se pueda medir y analizar con IA. Con esos datos se notan detalles que a simple vista no se ven, y eso ayuda en la salud y en la rehabilitación. Es un buen ejemplo de tecnología aplicada a algo muy humano.","Quiero explorar si me interesa aplicar la tecnología en la salud. Lo que vi me mostró que hay problemas reales ahí, y prefiero informarme antes de decidir si es un camino para mí. Voy a leer un par de artículos sobre el tema para ver si me llama la atención."],
+w02:["La IA avanza muy rápido y los titulares tienden a exagerar, así que es fácil confundir lo que ya existe con lo que solo se promete. Para opinar con fundamento hay que conocer lo que hoy sí puede hacer y también sus límites. Me quedo con que informarme bien me protege de creerme cualquier cosa.","Quiero dejar de guiarme por los titulares y elegir dos o tres fuentes confiables para estar al día en IA. Con tanta información es fácil quedarme con lo llamativo y no con lo cierto. Voy a escoger mis fuentes este mes y revisarlas con regularidad."],
+w03:["La IA sirve para defender, pero también para atacar, así que la seguridad no se puede pensar como un extra. Si se deja para el final, ya hay huecos difíciles de cerrar. Por eso hay que considerarla desde el diseño y mantenerla actualizada.","Voy a dejar de relegar la seguridad al final. Si la pienso desde que empiezo, me ahorro corregir errores graves cuando el proyecto ya está avanzado. Al iniciar cada proyecto voy a anotar cómo protegeré los accesos y los respaldos."],
+w04:["En salud un error puede afectar a una persona real, por eso no basta con que un modelo parezca funcionar. Necesita datos de buena calidad y pruebas serias que midan bien su desempeño. Entendí que un buen resultado en números no garantiza que sea confiable.","Quiero aprender a revisar si el resultado de un modelo es confiable y no fijarme solo en el porcentaje de acierto. Un número alto puede esconder fallas justo en los casos más importantes. Cuando evalúe un modelo, voy a ver también en qué tipo de casos se equivoca."],
+w05:["Entendí que «aumentado» quiere decir que la IA acompaña al médico, no que lo sustituye. Funciona como segunda opinión, pero quien conoce al paciente y responde por la decisión sigue siendo una persona. Lo que importa es que el sistema ayude a decidir mejor, no que decida solo.","Quiero tener presente que detrás de los datos hay personas y cuidar la privacidad en cualquier base de datos que maneje. Si trabajo con información personal, un descuido mío puede perjudicar a alguien. Voy a revisar qué datos sensibles guardo y quitar los que no necesito."],
+w06:["Me pareció valioso que con señales sencillas del cuerpo durante el sueño se pueda detectar algo que mucha gente ni sabe que tiene. Un diagnóstico a tiempo permite tratar el problema antes de que se agrave. Es un buen ejemplo de la IA ayudando a prevenir y no solo a reaccionar.","Quiero darle más tiempo a preparar y limpiar los datos antes de usarlos. Ahí se decide buena parte del resultado, porque un buen modelo con datos llenos de ruido da malas conclusiones. En mis próximas prácticas voy a revisar la calidad de los datos antes de empezar."],
+j02:["Un prompt bien escrito se parece a una buena instrucción: da contexto, dice el formato que espero y muestra un ejemplo. Con eso la respuesta del modelo es más predecible y se puede usar dentro de un programa. Entendí que el resultado depende mucho de cómo se lo pido.","Quiero terminar mi primer script en Python que use un modelo de lenguaje y perderle el miedo a esta forma de programar. Se aprende más haciéndolo que leyendo sobre ello. Voy a empezar con algo pequeño y agregarle cosas poco a poco."],
+j05:["Conectar un modelo de lenguaje a una aplicación es más que mandarle texto, porque puede fallar, tardar o costar más de lo esperado. Una aplicación seria tiene que prever esos casos y revisar las respuestas antes de mostrarlas. El trabajo importante está en lo que pasa cuando algo sale mal.","Quiero que mis proyectos no funcionen solo cuando todo sale bien. Un programa que se rompe con el primer error no es confiable, aunque haga lo correcto en condiciones ideales. Voy a incluir siempre manejo de errores y validación en lo que construya."],
+v03:["Los resultados grandes casi siempre salen de hábitos pequeños que se repiten. Lo que más me quedó es que el talento ayuda, pero la constancia es lo que mantiene el avance cuando llega la presión. Empezar y no soltarlo pesa más que esperar a sentirme listo.","Quiero ser más constante: estudiar un poco cada día en lugar de dejar todo para última hora. Dejarlo todo para el final cansa y se olvida rápido, mientras que un poco diario se va acumulando. Voy a fijar un horario y probarlo durante un mes."],
+v04:["Usamos IA todos los días sin saber bien cómo funciona, y eso hace más fácil confiarnos o cometer errores. Entender qué hace y qué no hace me ayuda a usarla mejor y a notar cuándo se equivoca. Saber lo básico cambia la forma en que la uso.","Quiero entender mejor las herramientas que uso a diario, en lugar de usarlas sin saber cómo funcionan. Si conozco sus límites, les voy a sacar más provecho y a dudar cuando toque. Voy a escribir con mis palabras cómo funciona la IA que más uso."],
+v05:["Un copiloto de código puede enseñarme si lo uso para entender y no solo para copiar. Si me da la solución sin que yo la piense, aprendo poco; si la comparo con la mía, aprendo de mi error. Por eso su efecto en la educación depende de cómo se use.","Quiero usar la IA para aprender y no para copiar. Intentar primero por mi cuenta me obliga a pensar y me muestra qué entendí de verdad. Voy a escribir mi propia solución y solo después compararla con la que sugiere."],
+v06:["De qué escuela vengo no decide hasta dónde puedo llegar. Lo que pesa es lo que aprendo, lo que construyo y cómo aprovecho las oportunidades. Eso me da confianza, pero también me exige demostrarlo con trabajo propio.","Quiero dejar de ponerme límites por mi punto de partida y aprovechar las oportunidades que se presenten, aunque me den nervios. Si espero a sentirme completamente listo, muchas pasan de largo. Esta semana voy a elegir una oportunidad concreta, como un curso, un concurso o unas prácticas, y me voy a comprometer a aplicar."],
+v07:["Saber programar ya no es suficiente, porque las aplicaciones generan datos y esos datos valen más cuando alguien los interpreta. Unir el desarrollo con la ciencia de datos permite hacer productos que además mejoran con su uso. Por eso conviene aprender las dos partes.","Quiero acostumbrarme a ver cada programa que hago también como una fuente de datos, y no solo como código que funciona. Si pienso desde el inicio qué información va a generar y qué me podría contar, mis proyectos van a servir para algo más que cumplir con la práctica. En mi próximo proyecto, antes de programar, voy a anotar qué datos va a producir y qué quiero aprender de ellos."],
+v08:["Un producto no depende solo del código: también importan las personas que lo usan y la forma de organizarse para hacerlo. Un programa técnicamente bueno puede fallar si no resuelve lo que alguien necesita. Por eso conviene pensar primero en el problema y después en la solución.","Antes de ponerme a programar, quiero pensar siempre quién va a usar lo que hago. Si no tengo claro para qué sirve, puedo gastar horas en algo que no resuelve nada. Voy a escribir en dos líneas el problema y para quién es antes de empezar un proyecto."],
+v09:["Ninguna tecnología trabaja sola: las plataformas, los servicios, los datos y las personas se conectan entre sí como un ecosistema. Eso significa que cambiar una parte afecta a las demás. Por eso conviene diseñar pensando en cómo se integra con el resto.","Quiero ver mis proyectos como parte de algo más grande y no como piezas aisladas. Si pienso en cómo se conectan con otros sistemas, voy a evitar problemas de integración más adelante. Voy a dibujar un diagrama de esas conexiones al empezar cada proyecto."]};
+Object.keys(ARG).forEach(k=>{DEF[k][0]=ARG[k][0];DEF[k][2]=ARG[k][1]});
+const DW={23:['Lunes','23'],24:['Martes','24'],25:['Miércoles','25'],26:['Jueves','26'],27:['Viernes','27']},LB=['Mi conclusión','Puntos de interés','Mi meta personal'],KEY='next-boleto-v5';
+const CH='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>';
+let R={};try{R=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=[...new Set(A.map(a=>a[1]))],DAYS=[...new Set([...days,24])].sort((a,b)=>a-b);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)}
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
+function render(){
+ const nm=A.filter(a=>a[4]=='M').length;
+ $('#facts').innerHTML=`<span>${days.length} días</span><span>${nm} conferencias</span><span>${A.length-nm} talleres</span>`;
+ $('#bar').innerHTML=DAYS.map(d=>`<a href="#d${d}" style="--c:var(--c${d})">${DW[d][0]} ${DW[d][1]}</a>`).join('')+'<span class="sp"></span>'+[['all','Todo'],['M','Conferencias'],['T','Talleres']].map(([v,t])=>`<button data-f="${v}" aria-pressed="${v=='all'}">${t}</button>`).join('')+'<button id="rst">Restaurar textos</button>';
+ $('#main').innerHTML=DAYS.map(d=>{const l=A.filter(a=>a[1]==d);if(!l.length)return `<section id="d${d}" style="--c:var(--c${d})"><h2 class="dh"><b>${DW[d][1]}</b><span>${DW[d][0]}<small>Sin actividades</small></span></h2><div class="off"><span class="pill">No me correspondía asistir</span><p>Este día no me tocaba asistir, así que no hay actividades registradas.</p></div></section>`;return `<section id="d${d}" style="--c:var(--c${d})"><h2 class="dh"><b>${DW[d][1]}</b><span>${DW[d][0]}<small>${l.length} actividades</small></span></h2><div class="tl">`+l.map(([id,,s,e,k,t,sp,pl])=>{const r=R[id]||DEF[id];return `<article class="ev ${k} open" data-id="${id}" data-k="${k}"><div class="tm"><b>${s}</b><span>${e?'a '+e+' h':'h'}</span></div><div class="dot"></div><div class="card"><span class="pill">${k=='T'?'Taller':'Conferencia magistral'}</span><h3>${esc(t)}</h3><p class="who">${esc(sp)}</p><p class="pl">${esc(pl)}</p><div class="pn" id="n-${id}"><div class="in">`+LB.map((b,j)=>`<div class="r"><label>${b}</label><textarea rows="2" data-j="${j}">${esc(r[j])}</textarea></div>`).join('')+'</div></div></div></article>'}).join('')+'</div></section>'}).join('');
+ document.querySelectorAll('textarea').forEach(grow);sc();
+}
+document.addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;grow(t);const id=t.closest('.ev').dataset.id;R[id]=R[id]||[...DEF[id]];R[id][+t.dataset.j]=t.value;try{localStorage.setItem(KEY,JSON.stringify(R))}catch(x){toast('No se pudo guardar en este navegador.')}});
+document.addEventListener('click',e=>{
+ const n=e.target.closest('.nt');
+ if(n){const v=n.closest('.ev'),o=v.classList.toggle('open');n.setAttribute('aria-expanded',o);if(o)v.querySelectorAll('textarea').forEach(grow);return}
+ const f=e.target.closest('[data-f]');
+ if(f){document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));document.querySelectorAll('.ev').forEach(v=>v.classList.toggle('hide',f.dataset.f!='all'&&v.dataset.k!=f.dataset.f));sc();return}
+ if(e.target.id=='rst'&&confirm('¿Restaurar los textos originales? Se perderán tus cambios en este navegador.')){R={};try{localStorage.removeItem(KEY)}catch(x){}render();toast('Textos restaurados.')}
+});
+(function(){const L=[3,5,5,3],X=[40,140,250,360],P=L.map((n,i)=>Array.from({length:n},(_,j)=>[X[i],+(40+(j+.5)*(240/n)+(i%2?8:-8)).toFixed(1)]));let e='',p='',c='';
+ P.slice(1).forEach((q,i)=>P[i].forEach((a,j)=>q.forEach((b,k)=>{const l=`x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"`;e+=`<line ${l}/>`;if((j*3+k+i)%6==0)p+=`<line class="pu" ${l} style="animation-delay:${((j+k*2+i*3)%7)*.45}s"/>`})));
+ P.forEach((l,i)=>l.forEach(a=>{c+=`<circle class="${i==3?'o':''}" cx="${a[0]}" cy="${a[1]}" r="${i==3?9:6}"/>`}));
+ $('#net').innerHTML=`<svg viewBox="0 0 400 320" preserveAspectRatio="xMaxYMid meet">${e}${p}${c}</svg>`})();
+let tk=0;
+function sc(){tk=0;const h=innerHeight*.6;
+ document.querySelectorAll('.tl').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--p',Math.max(0,Math.min(1,(h-r.top)/(r.height||1))).toFixed(3));t.querySelectorAll('.ev:not(.hide)').forEach(v=>v.classList.toggle('on',v.getBoundingClientRect().top<h))});
+ let cur=null;document.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top<170)cur=s.id});
+ document.querySelectorAll('#bar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur))}
+addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(sc))},{passive:true});
+const gr=()=>document.querySelectorAll('textarea').forEach(grow);
+addEventListener('resize',()=>{sc();gr()});addEventListener('load',gr);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(gr);
+render();
+</script></body></html>
