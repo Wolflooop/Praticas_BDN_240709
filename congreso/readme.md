@@ -2,7 +2,6 @@
 
 Línea de tiempo personal del **2.º Congreso Internacional NEXT UTXJ (2026)**. Es una página web que reúne, día por día, las actividades a las que asistí, con lo que aprendí en cada una.
 
-[← Volver al README principal](../README.md)
 
 ---
 
