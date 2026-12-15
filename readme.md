@@ -18,10 +18,16 @@
 
 ---
 
+### Proyecto integrador — Unidad 3
+
+**Diseño, desarrollo e implementación de una API híbrida SQL-NoSQL para un E-Commerce en la nube.**
+
+- [Documentación técnica de la API Híbrida](Manual_VPS_API_Hibrida/README.md)
+
+---
+
 ### Congreso 2NEXT UTXJ
 
 Línea de tiempo personal del 2.º Congreso Internacional NEXT UTXJ, con las actividades de cada día y mis notas de cada una.
 
 - [Documentación del congreso](congreso/readme.md)
-
----
