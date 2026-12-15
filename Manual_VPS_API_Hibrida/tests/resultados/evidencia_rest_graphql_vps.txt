@@ -1,0 +1,23 @@
+EVIDENCIA SWAGGER, OPENAPI, REST Y GRAPHQL
+Fecha: 15 de diciembre de 2026
+
+Swagger UI
+GET http://127.0.0.1:40908/docs
+HTTP 200; 419 bytes.
+
+Contrato OpenAPI
+GET http://127.0.0.1:40908/openapi.json
+HTTP 200; 270192 bytes.
+
+REST catálogo
+GET http://127.0.0.1:40908/api/v1/products?limit=5
+HTTP 200; X-Request-Id: 78d48910-2121-49ea-90fc-8462444d0085
+Respuesta: 5 productos; paginación page=1, limit=5, total=13753.
+
+GraphQL catálogo
+POST http://127.0.0.1:40908/graphql
+Consulta: query { products(limit: 5) { id name current_price current_stock average_rating total_reviews } }
+HTTP 200; X-Request-Id: c290ba5f-3286-4131-9d0f-818119b107e2
+Respuesta: data.products contiene 5 productos. Los campos average_rating fueron null y total_reviews 0 para los cinco productos devueltos.
+
+Nota de transporte: un primer intento GraphQL transmitió un JSON mal escapado por la capa SSH y recibió INVALID_JSON. Se repitió codificando el cuerpo JSON en Base64 y la solicitud terminó con HTTP 200; el fallo inicial fue de formato del cuerpo transmitido, no un fallo del resolver GraphQL.

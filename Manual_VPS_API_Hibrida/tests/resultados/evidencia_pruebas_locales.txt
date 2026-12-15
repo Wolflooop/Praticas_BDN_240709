@@ -1,0 +1,24 @@
+EVIDENCIA DE VALIDACION LOCAL DE API
+Fecha: 15 de diciembre de 2026
+Entorno: Windows PowerShell
+Node.js: v24.20.0
+npm: 11.19.0
+Directorio: Manual_VPS_API_Hibrida/api
+
+1. npm.cmd ci
+Resultado: added 201 packages, and audited 202 packages in 59s.
+Aviso: 2 vulnerabilidades moderadas detectadas por npm audit. No se ejecutó npm audit fix --force.
+Aviso adicional: esbuild@0.28.2 quedó señalado por npm install-scripts como script no aprobado; a pesar de ello, el typecheck, build y tests que siguen sí terminaron correctamente en el entorno probado.
+
+2. npm.cmd run typecheck
+Resultado: terminó sin errores de TypeScript.
+
+3. npm.cmd run build
+Resultado: terminó correctamente; compilación TypeScript completada.
+
+4. npm.cmd test
+Resultado: Test Files 1 passed (1); Tests 8 passed (8); duración 3.19s.
+Archivo: test/unit/app.test.ts
+Casos: health/request_id, readiness, MongoDB down, catálogo público, ruta privada con JWT, 404, JSON inválido y validación de variables.
+
+No se ejecutó `npm.cmd run test:integration` en esta sesión. Esa prueba requiere PostgreSQL y MongoDB con credenciales de prueba y no debe apuntarse a producción.

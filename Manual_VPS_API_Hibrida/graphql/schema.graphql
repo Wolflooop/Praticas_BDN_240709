@@ -1,0 +1,92 @@
+type User {
+    id: ID!
+    email: String!
+    nick: String!
+    status: Boolean!
+    role: String
+    given_names: String
+    family_names: String
+    phone: String
+  }
+
+  type Category { id: ID!, name: String!, description: String }
+
+  type Product {
+    id: ID!
+    sku: String!
+    name: String!
+    description: String
+    current_price: String!
+    current_stock: Int!
+    categories: [Category!]!
+    average_rating: Float
+    total_reviews: Int!
+  }
+
+  type OrderItem {
+    id: ID!
+    product_id: ID!
+    product_name: String!
+    quantity: Int!
+    unit_price: String!
+    subtotal: String!
+  }
+
+  type Order {
+    id: ID!
+    seller_id: ID!
+    buyer_id: ID
+    subtotal: String!
+    shipping_cost: String!
+    fulfillment_status: String!
+    items: [OrderItem!]!
+  }
+
+  type Cancellation {
+    id: ID!
+    order_id: ID!
+    status: String!
+    reason: String!
+  }
+
+  type Review {
+    id: String!
+    product_id: ID!
+    user_id: ID!
+    rating: Int!
+    comment: String!
+    verified_purchase: Boolean!
+    created_at: String!
+  }
+
+  type Profile {
+    user: User!
+    addresses: [Address!]!
+  }
+
+  type Address {
+    id: String!
+    street: String!
+    city: String!
+    state: String!
+    postal_code: String!
+    is_default: Boolean!
+  }
+
+  type Query {
+    me: User!
+    user(id: ID!): User
+    products(search: String, categoryId: ID, limit: Int = 20): [Product!]!
+    product(id: ID!): Product
+    orders: [Order!]!
+    order(id: ID!): Order
+    profile(id: ID!): Profile!
+    reviews(productId: ID!, limit: Int = 20): [Review!]!
+  }
+
+  type Mutation {
+    updateMyProfile(nick: String, givenNames: String, phone: String): User!
+    addReview(productId: ID!, rating: Int!, comment: String!): Review!
+    cancelOrder(orderId: ID!, reason: String!): Cancellation!
+    setOrderStatus(orderId: ID!, status: String!): Order!
+  }

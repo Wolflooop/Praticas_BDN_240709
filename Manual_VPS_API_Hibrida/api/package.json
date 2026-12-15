@@ -1,0 +1,43 @@
+{
+  "name": "api-hibrida-ecommerce-utxj",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run test/unit",
+    "test:integration": "vitest run test/integration --no-file-parallelism",
+    "test:all": "vitest run --no-file-parallelism",
+    "seed": "tsx scripts/seed.ts",
+    "openapi:export": "tsx scripts/export-openapi.ts",
+    "check:db": "tsx scripts/check-db.ts"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "bcryptjs": "^3.0.2",
+    "express": "^5.3.0",
+    "graphql": "^16.12.0",
+    "helmet": "^9.0.0",
+    "mongodb": "^7.10.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "sequelize": "^6.37.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

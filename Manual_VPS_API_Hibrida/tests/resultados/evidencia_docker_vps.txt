@@ -1,0 +1,14 @@
+EVIDENCIA DE CONTENEDORES VPS
+Fecha de consulta: 15 de diciembre de 2026
+Comando: docker ps --filter name=examen_240709 --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+
+NAMES                           IMAGE                 STATUS                 PORTS
+examen_240709-api               examen_240709-api     Up 6 hours (healthy)   0.0.0.0:40908->3000/tcp
+examen_240709-mongo-express-1   mongo-express:1.0.2   Up 3 days              127.0.0.1:40906->8081/tcp
+examen_240709-mongodb-1         mongo:7.0             Up 3 days (healthy)    127.0.0.1:40907->27017/tcp
+examen_240709-pgadmin-1         dpage/pgadmin4:9.18   Up 6 weeks             127.0.0.1:40711->80/tcp
+examen_240709-phpmyadmin-1      phpmyadmin:5.2        Up 6 weeks             127.0.0.1:40713->80/tcp
+examen_240709-postgres-1        postgres:17           Up 6 weeks (healthy)   127.0.0.1:40709->5432/tcp
+examen_240709-mysql-1           mysql:8.4             Up 6 weeks (healthy)   127.0.0.1:40710->3306/tcp
+
+Resultado: los siete contenedores del proyecto aparecen en ejecución. API, MongoDB, PostgreSQL y MySQL reportan estado healthy. pgAdmin, phpMyAdmin y Mongo Express aparecen Up sin healthcheck reportado en esta salida.

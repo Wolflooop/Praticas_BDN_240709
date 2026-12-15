@@ -1,0 +1,216 @@
+﻿tabla,columna,tipo_sql,nullable,default
+tb_carts,id,bigint,SI,AS IDENTITY
+tb_carts,user_id,bigint,NO,
+tb_carts,status,boolean,SI,TRUE
+tb_carts,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_carts,last_update,timestamp,SI,NULL
+tb_logs,id,integer,SI,AS IDENTITY
+tb_logs,table_name,varchar(80),NO,
+tb_logs,record_id,bigint,SI,NULL
+tb_logs,table_operation,varchar(6),SI,NULL
+tb_logs,db_user,varchar(80),NO,
+tb_logs,table_description,text,NO,
+tb_logs,operation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_logs,operation_status,boolean,SI,TRUE
+tb_order_cancellations,id,bigint,SI,AS IDENTITY
+tb_order_cancellations,order_id,bigint,NO,
+tb_order_cancellations,requested_by,bigint,NO,
+tb_order_cancellations,reason,text,NO,
+tb_order_cancellations,status,varchar(9),NO,'Requested'
+tb_order_cancellations,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_order_cancellations,last_update,timestamp,SI,NULL
+tb_orders,id,bigint,SI,AS IDENTITY
+tb_orders,purchase_group_id,bigint,SI,NULL
+tb_orders,seller_id,bigint,NO,
+tb_orders,buyer_id,bigint,SI,NULL
+tb_orders,subtotal,"numeric(12,2)",NO,0.00
+tb_orders,shipping_cost,"numeric(12,2)",NO,0.00
+tb_orders,fulfillment_status,varchar(9),NO,'Pending'
+tb_orders,status,boolean,NO,TRUE
+tb_orders,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_orders,last_update,timestamp,SI,NULL
+tb_payment_methods,id,bigint,SI,AS IDENTITY
+tb_payment_methods,payment_method_type_id,bigint,NO,
+tb_payment_methods,name,varchar(100),NO,
+tb_payment_methods,description,text,SI,
+tb_payment_methods,status,boolean,NO,TRUE
+tb_payment_methods,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_payment_methods,last_update,timestamp,SI,NULL
+tb_payment_transaction,id,bigint,SI,AS IDENTITY
+tb_payment_transaction,payment_id,bigint,NO,
+tb_payment_transaction,transaction_reference,varchar(255),NO,
+tb_payment_transaction,gateway_response,text,SI,
+tb_payment_transaction,status,boolean,NO,TRUE
+tb_payment_transaction,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_payment_transaction,last_update,timestamp,SI,NULL
+tb_payments,id,bigint,SI,AS IDENTITY
+tb_payments,order_id,bigint,SI,NULL
+tb_payments,purchase_group_id,bigint,SI,NULL
+tb_payments,user_payment_method_id,bigint,SI,NULL
+tb_payments,amount,"numeric(12,2)",NO,
+tb_payments,installment_number,smallint,SI,NULL
+tb_payments,installment_total,smallint,SI,NULL
+tb_payments,payment_status,varchar(8),NO,'Pending'
+tb_payments,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_payments,last_update,timestamp,SI,NULL
+tb_people,person_id,bigint,SI,AS IDENTITY
+tb_people,user_id,bigint,SI,NULL
+tb_people,courtesy_title,varchar(20),SI,NULL
+tb_people,given_names,varchar(150),NO,
+tb_people,family_names,varchar(150),SI,NULL
+tb_people,birth_date,date,SI,NULL
+tb_people,gender,varchar(19),NO,'Prefiero no decirlo'
+tb_people,country_code,character(2),SI,NULL
+tb_people,phone,varchar(25),SI,NULL
+tb_people,status,boolean,SI,TRUE
+tb_people,creation_date,timestamp,SI,CURRENT_TIMESTAMP
+tb_people,last_update,timestamp,SI,NULL
+tb_products,id,bigint,SI,AS IDENTITY
+tb_products,sku,varchar(50),NO,
+tb_products,name,varchar(250),NO,
+tb_products,description,text,SI,
+tb_products,current_price,"numeric(10,2)",NO,0.00
+tb_products,current_stock,integer,NO,FALSE
+tb_products,status,boolean,SI,TRUE
+tb_products,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_products,last_update,timestamp,SI,NULL
+tb_refunds,id,bigint,SI,AS IDENTITY
+tb_refunds,payment_id,bigint,NO,
+tb_refunds,amount,"numeric(12,2)",NO,
+tb_refunds,reason,text,SI,
+tb_refunds,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_refunds,last_update,timestamp,SI,NULL
+tb_returns,id,bigint,SI,AS IDENTITY
+tb_returns,order_id,bigint,NO,
+tb_returns,requested_by,bigint,NO,
+tb_returns,reason,text,NO,
+tb_returns,status,varchar(9),NO,'Requested'
+tb_returns,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_returns,last_update,timestamp,SI,NULL
+tb_shipments,id,bigint,SI,AS IDENTITY
+tb_shipments,order_id,bigint,NO,
+tb_shipments,address_id,bigint,SI,NULL
+tb_shipments,return_id,bigint,SI,NULL
+tb_shipments,product_id,bigint,SI,NULL
+tb_shipments,quantity,integer,NO,TRUE
+tb_shipments,tracking_number,varchar(100),SI,NULL
+tb_shipments,carrier,varchar(100),SI,NULL
+tb_shipments,shipping_status,varchar(23),NO,'Preparing'
+tb_shipments,shipped_date,timestamp,SI,NULL
+tb_shipments,delivered_date,timestamp,SI,NULL
+tb_shipments,last_update,timestamp,SI,NULL
+tb_shipments,pickup_point_code,varchar(30),SI,NULL
+tb_shipments,pickup_point_name,varchar(150),SI,NULL
+tb_shipments,pickup_point_address,text,SI,
+tb_shipments,pickup_point_phone,varchar(20),SI,NULL
+tb_shipments,pickup_point_hours,varchar(150),SI,NULL
+tb_shipments,delivery_attempt_date,timestamp,SI,NULL
+tb_shipments,pickup_available_date,timestamp,SI,NULL
+tb_shipments,collected_date,timestamp,SI,NULL
+tb_user_addresses,id,bigint,SI,AS IDENTITY
+tb_user_addresses,user_id,bigint,NO,
+tb_user_addresses,address_label,varchar(100),NO,
+tb_user_addresses,recipient_name,varchar(150),SI,NULL
+tb_user_addresses,recipient_phone,varchar(25),SI,NULL
+tb_user_addresses,delivery_instructions,varchar(500),SI,NULL
+tb_user_addresses,latitude,"numeric(10,7)",SI,NULL
+tb_user_addresses,longitude,"numeric(10,7)",SI,NULL
+tb_user_addresses,is_default,boolean,NO,FALSE
+tb_user_addresses,status,boolean,NO,TRUE
+tb_user_addresses,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_user_addresses,last_update,timestamp,SI,NULL
+tb_user_addresses,default_user_id,bigint,SI,
+tb_users,id,bigint,SI,AS IDENTITY
+tb_users,email,varchar(100),NO,
+tb_users,nick,varchar(50),NO,
+tb_users,password,varchar(255),NO,
+tb_users,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tb_users,last_update,timestamp,SI,NULL
+tb_users,last_login,timestamp,SI,NULL
+tb_users,status,boolean,SI,TRUE
+tbc_categories,id,bigint,SI,AS IDENTITY
+tbc_categories,name,varchar(120),NO,
+tbc_categories,description,text,SI,
+tbc_categories,sup_id_category,bigint,SI,NULL
+tbc_categories,status,boolean,NO,TRUE
+tbc_categories,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbc_categories,last_update,timestamp,SI,NULL
+tbc_payment_methods_types,id,bigint,SI,AS IDENTITY
+tbc_payment_methods_types,code,varchar(30),NO,
+tbc_payment_methods_types,description,text,NO,
+tbc_payment_methods_types,status,boolean,NO,TRUE
+tbc_payment_methods_types,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbc_payment_methods_types,last_update,timestamp,SI,NULL
+tbd_address_components,id,bigint,SI,AS IDENTITY
+tbd_address_components,address_id,bigint,NO,
+tbd_address_components,value,varchar(255),NO,
+tbd_address_components,component_type,varchar(50),NO,
+tbd_address_components,status,boolean,NO,TRUE
+tbd_address_components,address_sup_id,bigint,SI,NULL
+tbd_address_components,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_address_components,last_update,timestamp,SI,NULL
+tbd_cancellation_items,id,bigint,SI,AS IDENTITY
+tbd_cancellation_items,cancellation_id,bigint,SI,NULL
+tbd_cancellation_items,order_id,bigint,NO,
+tbd_cancellation_items,order_item_id,bigint,SI,NULL
+tbd_cancellation_items,quantity,integer,NO,TRUE
+tbd_cancellation_items,reason,text,NO,
+tbd_cancellation_items,requested_by,bigint,NO,
+tbd_cancellation_items,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_cancellation_items,last_update,timestamp,SI,NULL
+tbd_cart_items,cart_id,bigint,NO,
+tbd_cart_items,provider_id,bigint,NO,
+tbd_cart_items,product_id,bigint,NO,
+tbd_cart_items,quantity,integer,NO,TRUE
+tbd_cart_items,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_cart_items,last_update,timestamp,SI,NULL
+tbd_order_items,id,bigint,SI,AS IDENTITY
+tbd_order_items,seller_order_id,bigint,NO,
+tbd_order_items,product_id,bigint,NO,
+tbd_order_items,provider_id,bigint,NO,
+tbd_order_items,product_name,varchar(255),NO,
+tbd_order_items,quantity,integer,NO,
+tbd_order_items,unit_price,"numeric(12,2)",NO,
+tbd_order_items,subtotal,"numeric(12,2)",SI,
+tbd_order_items,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_order_items,last_update,timestamp,SI,NULL
+tbd_products_categories,product_id,bigint,NO,
+tbd_products_categories,category_id,bigint,NO,
+tbd_products_categories,status,boolean,NO,TRUE
+tbd_products_categories,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_products_categories,last_update,timestamp,SI,NULL
+tbd_products_users_providers,user_id,bigint,NO,
+tbd_products_users_providers,product_id,bigint,NO,
+tbd_products_users_providers,type_ownership,varchar(11),SI,NULL
+tbd_products_users_providers,status,boolean,NO,TRUE
+tbd_products_users_providers,avalaible_date,timestamp,NO,
+tbd_products_users_providers,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_products_users_providers,last_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_products_users_providers,last_update,timestamp,SI,NULL
+tbd_return_items,id,bigint,SI,AS IDENTITY
+tbd_return_items,return_id,bigint,SI,NULL
+tbd_return_items,order_id,bigint,NO,
+tbd_return_items,product_id,bigint,SI,NULL
+tbd_return_items,quantity,integer,NO,TRUE
+tbd_return_items,reason,text,NO,
+tbd_return_items,status,varchar(9),NO,'Requested'
+tbd_return_items,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_return_items,last_update,timestamp,SI,NULL
+tbd_user_payment_methods,id,bigint,SI,AS IDENTITY
+tbd_user_payment_methods,user_id,bigint,NO,
+tbd_user_payment_methods,payment_method_type_id,bigint,NO,
+tbd_user_payment_methods,payment_method_id,bigint,NO,
+tbd_user_payment_methods,provider,varchar(60),NO,
+tbd_user_payment_methods,provider_method_ref,varchar(255),NO,
+tbd_user_payment_methods,label,varchar(100),SI,NULL
+tbd_user_payment_methods,last_four,character(4),SI,NULL
+tbd_user_payment_methods,coupon_balance,"numeric(12,2)",SI,NULL
+tbd_user_payment_methods,is_default,boolean,NO,FALSE
+tbd_user_payment_methods,status,boolean,NO,TRUE
+tbd_user_payment_methods,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_user_payment_methods,last_update,timestamp,SI,NULL
+tbd_users_wishlist_products,user_id,bigint,NO,
+tbd_users_wishlist_products,product_id,bigint,NO,
+tbd_users_wishlist_products,status,boolean,NO,TRUE
+tbd_users_wishlist_products,creation_date,timestamp,NO,CURRENT_TIMESTAMP
+tbd_users_wishlist_products,last_update,timestamp,SI,NULL
