@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: examen_240709-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "0.0.0.0:40908:3000"
+    networks:
+      - postgres_network
+      - application_network
+
+networks:
+  postgres_network:
+    external: true
+    name: examen_240709_postgres_network
+
+  application_network:
+    external: true
+    name: examen_240709_application_network

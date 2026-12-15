@@ -1,0 +1,35 @@
+@base = http://127.0.0.1:40908
+@jwt = REEMPLAZAR_CON_JWT_DE_PRUEBA
+
+### Health del proceso
+GET {{base}}/health
+
+### Readiness PostgreSQL + MongoDB
+GET {{base}}/api/v1/health/ready
+
+### Catalogo publico REST
+GET {{base}}/api/v1/products?page=1&limit=5
+
+### Recurso privado sin token - debe devolver 401
+GET {{base}}/api/v1/users
+
+### Recurso privado con token de prueba
+GET {{base}}/api/v1/users
+Authorization: Bearer {{jwt}}
+
+### GraphQL - catalogo publico
+POST {{base}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query { products(limit: 5) { id name current_price current_stock average_rating total_reviews } }"
+}
+
+### GraphQL - requiere JWT y se debe usar solo con cuenta de prueba autorizada
+POST {{base}}/graphql
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+  "query": "query { me { id email nick role } }"
+}

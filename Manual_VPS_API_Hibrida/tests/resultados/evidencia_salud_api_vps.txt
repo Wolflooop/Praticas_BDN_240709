@@ -1,0 +1,15 @@
+EVIDENCIA DE DISPONIBILIDAD API Y DEPENDENCIAS
+Fecha: 15 de diciembre de 2026
+Contenedor verificado: examen_240709-api
+Compose file del contenedor API (label observado): /home/diego.garrido/staging_api_hibrida/Area de trabajo/api/compose.api.yaml
+
+GET http://127.0.0.1:40908/health
+HTTP/1.1 200 OK
+Body: {"status":"ok"}
+X-Request-Id: ea863ad6-f125-4f7a-bb58-f4b2736cec3f
+
+GET http://127.0.0.1:40908/api/v1/health/ready
+HTTP/1.1 200 OK
+Body: {"status":"ready","dependencies":{"postgres":"up","mongodb":"up"},"request_id":"1d8eb37a-286d-4473-84bc-f1aed8c7be5a"}
+
+Resultado: API disponible y ambas dependencias reportadas como up.
