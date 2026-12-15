@@ -22,7 +22,7 @@
 
 **Diseño, desarrollo e implementación de una API híbrida SQL-NoSQL para un E-Commerce en la nube.**
 
-- [Documentación técnica de la API Híbrida](Manual_VPS_API_Hibrida/README.md)
+- [Documentación técnica de la API Híbrida](Manual_VPS_API_Hibrida/readme.md)
 
 ---
 
